@@ -13,6 +13,7 @@
 
 #include "ScreenCapture.h"
 #include "resource.h"
+#include "version.h"
 
 #define WM_APP_STATUS (WM_APP + 1)
 
@@ -1525,11 +1526,11 @@ static LRESULT CALLBACK WProc(HWND h, UINT m, WPARAM w, LPARAM l) {
     RECT tR = {28, 12, 132, 38};
     DrawTextA(dc, "PIXELGUN", -1, &tR, DT_LEFT | DT_VCENTER | DT_SINGLELINE);
 
-    DrawRoundBox(dc, 126, 17, 36, 18, 9, C_BTN, C_BORDER);
+    DrawRoundBox(dc, 126, 17, 46, 18, 9, C_BTN, C_BORDER);
     SelectObject(dc, g_fnSm);
     SetTextColor(dc, C_ACCENT);
-    RECT vR = {126, 17, 162, 35};
-    DrawTextA(dc, "v2.3", -1, &vR, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    RECT vR = {126, 17, 172, 35};
+    DrawTextA(dc, APP_VER_SHORT, -1, &vR, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
     char stBuf[64];
     char keyNm[24];
@@ -2356,7 +2357,7 @@ int APIENTRY WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nShow) {
   RECT wr = {0, 0, 460, 658};
   DWORD style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
   AdjustWindowRect(&wr, style, FALSE);
-  g_wnd = CreateWindowExA(0, "PixelGunMain", "PixelGun v2.3", style,
+  g_wnd = CreateWindowExA(0, "PixelGunMain", APP_TITLE, style,
                           CW_USEDEFAULT, CW_USEDEFAULT, wr.right - wr.left,
                           wr.bottom - wr.top, NULL, NULL, hInst, NULL);
   if (!g_wnd) {

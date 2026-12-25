@@ -40,3 +40,7 @@ The compiled executable is output to `x64\Release\PixelGun.exe`.
 ## Disclaimer
 
 This project is provided for educational and software development purposes only. Use responsibly and in accordance with the terms of service of any software you interact with.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
